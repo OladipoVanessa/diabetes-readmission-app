@@ -49,7 +49,7 @@ def choice_field(label, key, options, display=None):
 
 
 st.sidebar.title("CarePredict")
-st.sidebar.caption("Hospital discharge review")
+st.sidebar.caption("Responsible AI for hospital readmission management")
 page = st.sidebar.radio("Workspace", pages, key="workspace")
 st.sidebar.divider()
 st.sidebar.caption("Research prototype • fictional cases only • not for clinical decisions.")
@@ -61,7 +61,7 @@ st.caption("CAREPREDICT / " + page.upper())
 if page == "Home":
     st.title("Who might need extra attention after discharge?")
     st.markdown("Imagine a hospital discharges 100 patients today, but its team has capacity to review only 25. CarePredict explores how data and AI might help prioritize those reviews.")
-    st.info("Try a fictional patient encounter, explore the model's estimate, and decide whether to mark the case reviewed. No medical advice or real patient information is involved.")
+    st.info("The challenge is not just predicting readmissions. It is deciding how many AI alerts a team can reasonably review while accounting for missed cases. This is a fictional, educational workflow—not clinical advice.")
     a, b, d = st.columns(3)
     with a:
         st.subheader("01 · Review a patient")
@@ -75,6 +75,12 @@ if page == "Home":
         st.subheader("03 · Understand the AI")
         st.write("See what the model gets right, where it fails, and how it was evaluated.")
         st.button("Explore model results", on_click=navigate, args=("How the AI works",), use_container_width=True)
+    st.divider()
+    st.subheader("What happened when we tested the AI?")
+    for col, label, value in zip(st.columns(3), ["Encounters flagged", "Early readmissions identified", "Early readmissions missed"], [f"{t['alerts']:,}", f"{t['tp']:,}", f"{t['fn']:,}"]):
+        col.metric(label, value)
+    st.write(f"On {t['n']:,} held-out historical encounters, the illustrative policy flagged {t['alert_rate']:.1%} of cases, including {t['fp']:,} false alerts. That is why workload and model reliability matter together.")
+    st.button("Try the workload simulator", on_click=navigate, args=("Hospital planning",), type="primary")
     st.divider()
     st.subheader("The historical data behind the demo")
     for col, label, value in zip(st.columns(3), ["Hospital encounters", "Unique patients", "Early readmission rate"], [f"{c['eligible']:,}", f"{c['patients']:,}", f"{c['rate']:.2%}"]):
@@ -188,6 +194,30 @@ elif page == "Hospital planning":
     st.write(f"Review workload: {row.alert_rate:.1%} of {int(row.n):,} historical validation encounters.")
     st.caption("Lower cutoffs generally catch more readmissions, but generate more alerts. A flag is not a prevented readmission, and no CMS savings are estimated.")
     st.divider()
+    st.subheader("Can the team handle those alerts?")
+    st.caption("Illustrative staffing calculator. All inputs are user-defined assumptions, not measured hospital costs or staffing requirements.")
+    a, b, d = st.columns(3)
+    with a:
+        discharges = st.number_input("Discharges in planning period", min_value=1, max_value=100000, value=100, step=10)
+        minutes = st.number_input("Minutes per alert review", min_value=1, max_value=240, value=15)
+    with b:
+        staff = st.number_input("Staff available for reviews", min_value=1, max_value=1000, value=2)
+        hours = st.number_input("Review hours per staff member", min_value=0.0, max_value=168.0, value=3.0, step=0.5)
+    with d:
+        rate = st.number_input("Assumed hourly staffing cost ($)", min_value=0.0, max_value=1000.0, value=40.0, step=5.0)
+    expected_alerts = discharges * float(row.alert_rate)
+    required_hours = expected_alerts * minutes / 60
+    available_hours = staff * hours
+    capacity = int(available_hours * 60 / minutes)
+    review_cost = required_hours * rate
+    for col, label, value in zip(st.columns(4), ["Expected reviews", "Review hours needed", "Available review slots", "Estimated review labor"], [f"{expected_alerts:.1f}", f"{required_hours:.1f}", f"{capacity:,}", f"${review_cost:,.2f}"]):
+        col.metric(label, value)
+    if required_hours > available_hours:
+        st.warning(f"Estimated workload exceeds available review time by {required_hours-available_hours:.1f} staff-hours.")
+    else:
+        st.success(f"Estimated workload fits the assumed capacity, with {available_hours-required_hours:.1f} staff-hours remaining.")
+    st.caption("This extrapolates the historical validation alert rate to a hypothetical planning period. Expected counts may be fractional; review labor is not net financial impact or savings. Other care duties, actual staffing costs and local model performance are not included.")
+    st.divider()
     st.subheader("Historical readmission trends")
     ages = pd.DataFrame(r["age_summary"]).set_index("age")
     st.bar_chart(ages["rate_pct"], y_label="Observed rate (%)")
@@ -196,7 +226,7 @@ elif page == "Hospital planning":
 elif page == 'How the AI works':
     st.title('How reliable is the AI?')
     st.markdown('A model can help prioritize a review without being right every time. Here is how it performed on historical cases it had never seen.')
-    for col, label, val in zip(st.columns(3), ['Early readmissions identified', 'Unnecessary alerts', 'Early readmissions missed'], [t['tp'], t['fp'], t['fn']]):
+    for col, label, val in zip(st.columns(3), ['Early readmissions identified', 'False alerts', 'Early readmissions missed'], [t['tp'], t['fp'], t['fn']]):
         col.metric(label, f'{val:,}')
     st.caption('Independent test set of 19,802 historical encounters. An alert does not mean a readmission was prevented.')
     st.subheader('Four-model comparison · validation')
