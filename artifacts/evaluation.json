@@ -1,0 +1,542 @@
+{
+  "cohort": {
+    "raw": 101766,
+    "eligible": 99343,
+    "patients": 69990,
+    "readmissions": 11314,
+    "rate": 0.11388824577474005,
+    "excluded": 2423
+  },
+  "split": {
+    "train": 59814,
+    "validation": 19727,
+    "calibration": 9762,
+    "policy": 9965,
+    "test": 19802,
+    "patient_overlap": 0
+  },
+  "validation": [
+    {
+      "Model": "Logistic Regression",
+      "Accuracy": 0.8861965833629036,
+      "Precision": 0.5573770491803278,
+      "Recall": 0.015097690941385435,
+      "F1": 0.029399048854301772,
+      "ROC-AUC": 0.6611174044626045,
+      "Average Precision": 0.21046977911104303
+    },
+    {
+      "Model": "Balanced Logistic Regression",
+      "Accuracy": 0.6655852385056015,
+      "Precision": 0.18261504747991233,
+      "Recall": 0.5550621669626998,
+      "F1": 0.27481587336484553,
+      "ROC-AUC": 0.6620384360301572,
+      "Average Precision": 0.20980978934918307
+    },
+    {
+      "Model": "XGBoost",
+      "Accuracy": 0.6447001571450297,
+      "Precision": 0.178450723266189,
+      "Recall": 0.5861456483126111,
+      "F1": 0.27360348222613745,
+      "ROC-AUC": 0.667607264374125,
+      "Average Precision": 0.21940500691327522
+    },
+    {
+      "Model": "XGBoost + Synthetic",
+      "Accuracy": 0.6425710954529326,
+      "Precision": 0.17692204120102328,
+      "Recall": 0.58348134991119,
+      "F1": 0.27151565244343423,
+      "ROC-AUC": 0.66715504514188,
+      "Average Precision": 0.21970465307300172
+    }
+  ],
+  "raw_thresholds": [
+    {
+      "Threshold": 0.3,
+      "Alerts": 17381,
+      "True Positives": 2142,
+      "False Positives": 15239,
+      "Missed Readmissions": 110,
+      "Alert Rate": 0.8810766969128605,
+      "Precision": 0.12323801852597664,
+      "Recall": 0.9511545293072824,
+      "F1": 0.21820404421127693
+    },
+    {
+      "Threshold": 0.4,
+      "Alerts": 12593,
+      "True Positives": 1834,
+      "False Positives": 10759,
+      "Missed Readmissions": 418,
+      "Alert Rate": 0.6383636640137882,
+      "Precision": 0.14563646470261257,
+      "Recall": 0.8143872113676732,
+      "F1": 0.24708656113169417
+    },
+    {
+      "Threshold": 0.5,
+      "Alerts": 7397,
+      "True Positives": 1320,
+      "False Positives": 6077,
+      "Missed Readmissions": 932,
+      "Alert Rate": 0.3749683175343438,
+      "Precision": 0.178450723266189,
+      "Recall": 0.5861456483126111,
+      "F1": 0.27360348222613745
+    },
+    {
+      "Threshold": 0.6,
+      "Alerts": 3113,
+      "True Positives": 723,
+      "False Positives": 2390,
+      "Missed Readmissions": 1529,
+      "Alert Rate": 0.15780402494043697,
+      "Precision": 0.2322518470928365,
+      "Recall": 0.3210479573712256,
+      "F1": 0.269524697110904
+    },
+    {
+      "Threshold": 0.7,
+      "Alerts": 997,
+      "True Positives": 310,
+      "False Positives": 687,
+      "Missed Readmissions": 1942,
+      "Alert Rate": 0.05053986921478177,
+      "Precision": 0.31093279839518556,
+      "Recall": 0.13765541740674955,
+      "F1": 0.19082794706063405
+    },
+    {
+      "Threshold": 0.8,
+      "Alerts": 267,
+      "True Positives": 112,
+      "False Positives": 155,
+      "Missed Readmissions": 2140,
+      "Alert Rate": 0.013534749328331729,
+      "Precision": 0.41947565543071164,
+      "Recall": 0.0497335701598579,
+      "F1": 0.0889241762604208
+    }
+  ],
+  "policy": [
+    {
+      "n": 9965,
+      "threshold": 0.05,
+      "alerts": 8941,
+      "tp": 1139,
+      "fp": 7802,
+      "fn": 43,
+      "tn": 981,
+      "alert_rate": 0.8972403411941796,
+      "accuracy": 0.21274460612142498,
+      "precision": 0.12739067218431943,
+      "recall": 0.9636209813874789,
+      "f1": 0.22503210510718166,
+      "roc_auc": 0.6703718131068844,
+      "average_precision": 0.22749373349359187,
+      "brier": 0.09975223370019001
+    },
+    {
+      "n": 9965,
+      "threshold": 0.1,
+      "alerts": 4753,
+      "tp": 815,
+      "fp": 3938,
+      "fn": 367,
+      "tn": 4845,
+      "alert_rate": 0.47696939287506274,
+      "accuracy": 0.5679879578524837,
+      "precision": 0.17147065011571638,
+      "recall": 0.6895093062605753,
+      "f1": 0.2746419545071609,
+      "roc_auc": 0.6703718131068844,
+      "average_precision": 0.22749373349359187,
+      "brier": 0.09975223370019001
+    },
+    {
+      "n": 9965,
+      "threshold": 0.1365768121267258,
+      "alerts": 2492,
+      "tp": 512,
+      "fp": 1980,
+      "fn": 670,
+      "tn": 6803,
+      "alert_rate": 0.25007526342197695,
+      "accuracy": 0.7340692423482188,
+      "precision": 0.20545746388443017,
+      "recall": 0.43316412859560066,
+      "f1": 0.27871529667936856,
+      "roc_auc": 0.6703718131068844,
+      "average_precision": 0.22749373349359187,
+      "brier": 0.09975223370019001
+    },
+    {
+      "n": 9965,
+      "threshold": 0.15,
+      "alerts": 2001,
+      "tp": 449,
+      "fp": 1552,
+      "fn": 733,
+      "tn": 7231,
+      "alert_rate": 0.20080280983442048,
+      "accuracy": 0.7706974410436528,
+      "precision": 0.22438780609695153,
+      "recall": 0.37986463620981387,
+      "f1": 0.2821237825950361,
+      "roc_auc": 0.6703718131068844,
+      "average_precision": 0.22749373349359187,
+      "brier": 0.09975223370019001
+    },
+    {
+      "n": 9965,
+      "threshold": 0.2,
+      "alerts": 925,
+      "tp": 256,
+      "fp": 669,
+      "fn": 926,
+      "tn": 8114,
+      "alert_rate": 0.09282488710486704,
+      "accuracy": 0.8399397892624184,
+      "precision": 0.27675675675675676,
+      "recall": 0.21658206429780033,
+      "f1": 0.24299952539155198,
+      "roc_auc": 0.6703718131068844,
+      "average_precision": 0.22749373349359187,
+      "brier": 0.09975223370019001
+    },
+    {
+      "n": 9965,
+      "threshold": 0.25,
+      "alerts": 471,
+      "tp": 159,
+      "fp": 312,
+      "fn": 1023,
+      "tn": 8471,
+      "alert_rate": 0.047265429001505266,
+      "accuracy": 0.8660311088810838,
+      "precision": 0.3375796178343949,
+      "recall": 0.13451776649746192,
+      "f1": 0.19237749546279492,
+      "roc_auc": 0.6703718131068844,
+      "average_precision": 0.22749373349359187,
+      "brier": 0.09975223370019001
+    },
+    {
+      "n": 9965,
+      "threshold": 0.3,
+      "alerts": 264,
+      "tp": 102,
+      "fp": 162,
+      "fn": 1080,
+      "tn": 8621,
+      "alert_rate": 0.026492724535875565,
+      "accuracy": 0.8753637732062218,
+      "precision": 0.38636363636363635,
+      "recall": 0.08629441624365482,
+      "f1": 0.14107883817427386,
+      "roc_auc": 0.6703718131068844,
+      "average_precision": 0.22749373349359187,
+      "brier": 0.09975223370019001
+    }
+  ],
+  "test": {
+    "n": 19802,
+    "threshold": 0.1365768121267258,
+    "alerts": 4872,
+    "tp": 979,
+    "fp": 3893,
+    "fn": 1237,
+    "tn": 13693,
+    "alert_rate": 0.24603575396424604,
+    "accuracy": 0.7409352590647409,
+    "precision": 0.20094417077175697,
+    "recall": 0.4417870036101083,
+    "f1": 0.27624153498871334,
+    "roc_auc": 0.6610327237657457,
+    "average_precision": 0.22129056028395228,
+    "brier": 0.09493322520183002,
+    "raw_brier": 0.22205454111099243
+  },
+  "fairness": [
+    {
+      "attribute": "race",
+      "group": "AfricanAmerican",
+      "n": 3707,
+      "prevalence": 0.10682492581602374,
+      "recall": 0.42676767676767674,
+      "precision": 0.18490153172866522,
+      "alert_rate": 0.24656056110062044
+    },
+    {
+      "attribute": "race",
+      "group": "Asian",
+      "n": 122,
+      "prevalence": 0.08196721311475409,
+      "recall": 0.3,
+      "precision": 0.15,
+      "alert_rate": 0.16393442622950818
+    },
+    {
+      "attribute": "race",
+      "group": "Caucasian",
+      "n": 14886,
+      "prevalence": 0.1146715034260379,
+      "recall": 0.450497949619215,
+      "precision": 0.20528563801388147,
+      "alert_rate": 0.25164584173048504
+    },
+    {
+      "attribute": "race",
+      "group": "Hispanic",
+      "n": 371,
+      "prevalence": 0.10512129380053908,
+      "recall": 0.46153846153846156,
+      "precision": 0.2465753424657534,
+      "alert_rate": 0.1967654986522911
+    },
+    {
+      "attribute": "race",
+      "group": "Other",
+      "n": 298,
+      "prevalence": 0.087248322147651,
+      "recall": 0.46153846153846156,
+      "precision": 0.23529411764705882,
+      "alert_rate": 0.17114093959731544
+    },
+    {
+      "attribute": "race",
+      "group": "Unknown",
+      "n": 418,
+      "prevalence": 0.09090909090909091,
+      "recall": 0.21052631578947367,
+      "precision": 0.11764705882352941,
+      "alert_rate": 0.16267942583732056
+    },
+    {
+      "attribute": "gender",
+      "group": "Female",
+      "n": 10645,
+      "prevalence": 0.11160169093471113,
+      "recall": 0.4654882154882155,
+      "precision": 0.19978323699421965,
+      "alert_rate": 0.26002818224518554
+    },
+    {
+      "attribute": "gender",
+      "group": "Male",
+      "n": 9157,
+      "prevalence": 0.11226384186960794,
+      "recall": 0.4143968871595331,
+      "precision": 0.20247148288973385,
+      "alert_rate": 0.22976957518838048
+    },
+    {
+      "attribute": "age",
+      "group": "[10-20)",
+      "n": 138,
+      "prevalence": 0.06521739130434782,
+      "recall": 0.1111111111111111,
+      "precision": 0.2,
+      "alert_rate": 0.036231884057971016
+    },
+    {
+      "attribute": "age",
+      "group": "[20-30)",
+      "n": 388,
+      "prevalence": 0.15463917525773196,
+      "recall": 0.8,
+      "precision": 0.42857142857142855,
+      "alert_rate": 0.28865979381443296
+    },
+    {
+      "attribute": "age",
+      "group": "[30-40)",
+      "n": 729,
+      "prevalence": 0.1056241426611797,
+      "recall": 0.4675324675324675,
+      "precision": 0.24324324324324326,
+      "alert_rate": 0.2030178326474623
+    },
+    {
+      "attribute": "age",
+      "group": "[40-50)",
+      "n": 1909,
+      "prevalence": 0.10581456259821896,
+      "recall": 0.3564356435643564,
+      "precision": 0.19302949061662197,
+      "alert_rate": 0.19539025667888948
+    },
+    {
+      "attribute": "age",
+      "group": "[50-60)",
+      "n": 3469,
+      "prevalence": 0.10262323436148746,
+      "recall": 0.4410112359550562,
+      "precision": 0.23716012084592145,
+      "alert_rate": 0.19083309311040647
+    },
+    {
+      "attribute": "age",
+      "group": "[60-70)",
+      "n": 4266,
+      "prevalence": 0.1087669948429442,
+      "recall": 0.375,
+      "precision": 0.19290465631929046,
+      "alert_rate": 0.21143928738865447
+    },
+    {
+      "attribute": "age",
+      "group": "[70-80)",
+      "n": 5040,
+      "prevalence": 0.11646825396825397,
+      "recall": 0.4684838160136286,
+      "precision": 0.1915041782729805,
+      "alert_rate": 0.2849206349206349
+    },
+    {
+      "attribute": "age",
+      "group": "[80-90)",
+      "n": 3287,
+      "prevalence": 0.1186492242166109,
+      "recall": 0.48205128205128206,
+      "precision": 0.1750465549348231,
+      "alert_rate": 0.32674170976574385
+    },
+    {
+      "attribute": "age",
+      "group": "[90-100)",
+      "n": 547,
+      "prevalence": 0.12797074954296161,
+      "recall": 0.4,
+      "precision": 0.175,
+      "alert_rate": 0.29250457038391225
+    }
+  ],
+  "shap": [
+    {
+      "feature": "numeric__number_inpatient",
+      "mean_abs_shap": 0.2413758933544159
+    },
+    {
+      "feature": "categorical__discharge_disposition_id_1",
+      "mean_abs_shap": 0.16842852532863617
+    },
+    {
+      "feature": "numeric__total_visits",
+      "mean_abs_shap": 0.08430050313472748
+    },
+    {
+      "feature": "numeric__age_group_numeric",
+      "mean_abs_shap": 0.07884825021028519
+    },
+    {
+      "feature": "numeric__number_diagnoses",
+      "mean_abs_shap": 0.05766585096716881
+    },
+    {
+      "feature": "numeric__time_in_hospital",
+      "mean_abs_shap": 0.05100191757082939
+    },
+    {
+      "feature": "numeric__num_medications",
+      "mean_abs_shap": 0.049569178372621536
+    },
+    {
+      "feature": "numeric__procedure_per_day",
+      "mean_abs_shap": 0.0450131855905056
+    },
+    {
+      "feature": "categorical__insulin_No",
+      "mean_abs_shap": 0.0399763286113739
+    },
+    {
+      "feature": "numeric__num_lab_procedures",
+      "mean_abs_shap": 0.035550523549318314
+    },
+    {
+      "feature": "categorical__discharge_disposition_id_5",
+      "mean_abs_shap": 0.03498304262757301
+    },
+    {
+      "feature": "categorical__diabetesMed_No",
+      "mean_abs_shap": 0.02994905225932598
+    },
+    {
+      "feature": "categorical__discharge_disposition_id_22",
+      "mean_abs_shap": 0.027481958270072937
+    },
+    {
+      "feature": "categorical__A1Cresult_None",
+      "mean_abs_shap": 0.02527785860002041
+    },
+    {
+      "feature": "categorical__insulin_Down",
+      "mean_abs_shap": 0.024790769442915916
+    }
+  ],
+  "age_summary": [
+    {
+      "age": "[0-10)",
+      "encounters": 160,
+      "readmissions": 3,
+      "rate_pct": 1.88
+    },
+    {
+      "age": "[10-20)",
+      "encounters": 690,
+      "readmissions": 40,
+      "rate_pct": 5.8
+    },
+    {
+      "age": "[20-30)",
+      "encounters": 1649,
+      "readmissions": 236,
+      "rate_pct": 14.31
+    },
+    {
+      "age": "[30-40)",
+      "encounters": 3764,
+      "readmissions": 424,
+      "rate_pct": 11.26
+    },
+    {
+      "age": "[40-50)",
+      "encounters": 9607,
+      "readmissions": 1024,
+      "rate_pct": 10.66
+    },
+    {
+      "age": "[50-60)",
+      "encounters": 17060,
+      "readmissions": 1667,
+      "rate_pct": 9.77
+    },
+    {
+      "age": "[60-70)",
+      "encounters": 22059,
+      "readmissions": 2493,
+      "rate_pct": 11.3
+    },
+    {
+      "age": "[70-80)",
+      "encounters": 25331,
+      "readmissions": 3054,
+      "rate_pct": 12.06
+    },
+    {
+      "age": "[80-90)",
+      "encounters": 16434,
+      "readmissions": 2065,
+      "rate_pct": 12.57
+    },
+    {
+      "age": "[90-100)",
+      "encounters": 2589,
+      "readmissions": 308,
+      "rate_pct": 11.9
+    }
+  ]
+}
