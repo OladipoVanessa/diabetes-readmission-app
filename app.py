@@ -1,8 +1,7 @@
 import streamlit as st
 import pandas as pd
-import numpy as np
 import xgboost as xgb
-from matplotlib import pyplot as plt
+from pathlib import Path
 
 # -------------------------------
 # Load Model
@@ -10,10 +9,9 @@ from matplotlib import pyplot as plt
 @st.cache_resource
 def load_model():
     model = xgb.Booster()
-    model.load_model("model/safe_model.json")   # Your model path
+    model.load_model(Path(__file__).resolve().parent / "model" / "safe_model.json")
     return model
 
-model = load_model()
 
 # -------------------------------
 # UI CONFIG
@@ -23,13 +21,16 @@ st.set_page_config(
     layout="centered"
 )
 
+model = load_model()
+
 st.markdown("""
 <h2 style='text-align:center; color:#2c3e50;'>🏥 Diabetes 30-Day Readmission Predictor</h2>
 <p style='text-align:center; font-size:17px;'>
-Clinical decision support tool for discharge-time risk assessment.
+Healthcare AI research prototype for exploring discharge-time model scores.
 </p>
 """, unsafe_allow_html=True)
 
+st.warning("Educational prototype only. Use fictional examples, not real patient data. Input encodings, model calibration and clinical validity have not been verified.")
 st.write("---")
 
 # -------------------------------
@@ -107,30 +108,13 @@ def encode_inputs():
 
 if submitted:
     X = encode_inputs()
+    if list(X.columns) != model.feature_names:
+        st.error("Input schema does not match the saved model.")
+        st.stop()
     dmatrix = xgb.DMatrix(X)
 
     prob = model.predict(dmatrix)[0]
-    risk_index = int(prob * 100)
-
-    # Color classification
-    if risk_index <= 30:
-        color = "green"
-        label = "LOW RISK"
-        recommendation = "Standard discharge follow-up recommended."
-    elif risk_index <= 60:
-        color = "orange"
-        label = "MODERATE RISK"
-        recommendation = "Consider scheduling early follow-up within 1 week."
-    else:
-        color = "red"
-        label = "HIGH RISK"
-        recommendation = "Recommend high-intensity follow-up and care coordination."
-
-    # Display results
-    st.markdown(f"""
-        <div style='text-align:center; padding:20px; border-radius:10px; background-color:#f7f9fa;'>
-            <h3 style='color:{color};'>Risk Index: {risk_index}</h3>
-            <h4 style='color:{color};'>{label}</h4>
-            <p style='font-size:16px;'>{recommendation}</p>
-        </div>
-    """, unsafe_allow_html=True)
+    st.metric("Exploratory model score", f"{prob:.3f}")
+    st.caption("Raw model output, not a validated individual risk probability or a clinical recommendation.")
+    with st.expander("Inspect encoded model inputs"):
+        st.dataframe(X, hide_index=True)
