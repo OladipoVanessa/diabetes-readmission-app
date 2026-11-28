@@ -38,11 +38,9 @@ On an independent test set of 19,802 encounters, a simulated policy that flagged
 
 The trained model and aggregate results are included. No raw patient dataset is needed to run the demo.
 
-With Python 3.11, run:
+From a checkout of this release branch, with Python 3.11, run:
 
 ```bash
-git clone https://github.com/OladipoVanessa/diabetes-readmission-app.git
-cd diabetes-readmission-app
 python -m pip install -r requirements.txt
 python -m streamlit run app.py
 ```
