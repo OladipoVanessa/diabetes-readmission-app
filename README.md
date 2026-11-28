@@ -7,7 +7,7 @@ Imagine a hospital discharges 100 patients today, but its care team only has tim
 
 ## The problem
 
-When patients return to the hospital soon after discharge, it can put additional pressure on patients, staff, hospital capacity and budgets. Certain excess readmissions can also reduce Medicare payments under the [Hospital Readmissions Reduction Program](https://www.cms.gov/medicare/payment/prospective-payment-systems/acute-inpatient-pps/hospital-readmission-reduction-program-hrrp).
+When patients return to the hospital soon after discharge, it can put additional pressure on patients, staff, hospital capacity and budgets. Certain excess readmissions can also reduce Medicare payments under the [Hospital Readmissions Reduction Program](https://www.cms.gov/medicare/payment/prospective-payment-systems/acute-inpatient-pps/hospital-readmissions-reduction-program-hrrp).
 
 I wanted to explore how hospitals could use data to prioritize follow-up reviews, understand the workload created by AI alerts, and evaluate whether those alerts are worth acting on.
 
