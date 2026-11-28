@@ -16,7 +16,7 @@ I wanted to explore how hospitals could use data to prioritize follow-up reviews
 | Try this | What you will see |
 |---|---|
 | Explore hospital trends | Understand who was readmitted and how frequently in the historical dataset. |
-| Review a fictional patient | See the model's estimate, explore the factors behind it, and mark the case reviewed. |
+| Review a fictional patient | Add an invented encounter, see its estimate, explore the factors behind it, and mark the case reviewed. |
 | Test a different scenario | Change fictional encounter details and compare the model's output. |
 | Plan staff workload | Adjust the alert threshold and see how the number of alerts and missed readmissions changes. |
 | Investigate the AI | Compare models, inspect their errors and examine performance across demographic groups. |
@@ -45,7 +45,7 @@ python -m pip install -r requirements.txt
 python -m streamlit run app.py
 ```
 
-Start with **Care coordination**, select a fictional encounter, explore its estimate and mark it reviewed.
+Start on **Home**, then click **Open patient review**. Select one of the example encounters or add your own fictional case. Explore its estimate, mark it reviewed, and try a different scenario.
 
 ## Behind the scenes
 
